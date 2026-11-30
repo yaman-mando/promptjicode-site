@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Locale } from '~/data/channel'
 import { PERSON } from '~/data/portfolio'
-import { SV_CARE, SV_CUR, SV_DEMO, SV_END, SV_EXTRA, SV_EXTRA_H, SV_FAQ, SV_FAQ_H, SV_HERO, SV_META, SV_NAV, SV_PACKAGES, SV_PKG_H, SV_STEPS, SV_STEPS_H, SV_WHY, SV_WORK, SV_WORK_H } from '~/data/services'
+import { SV_CARE, SV_CUR, SV_DEMO, SV_END, SV_EXTRA, SV_EXTRA_H, SV_FAQ, SV_FAQ_H, SV_HERO, SV_LIVE, SV_META, demoUrl, SV_NAV, SV_PACKAGES, SV_PKG_H, SV_STEPS, SV_STEPS_H, SV_WHY, SV_WORK, SV_WORK_H } from '~/data/services'
 
 const { locale } = useI18n()
 const localePath = useLocalePath()
@@ -102,8 +102,17 @@ useHead({ link: [{ rel: 'icon', type: 'image/svg+xml', href: '/img/promptjiweb-m
               </li>
             </ul>
             <a
+              :href="demoUrl(p.id, loc)" target="_blank" rel="noopener"
+              class="mt-auto mb-2.5 flex flex-col items-center justify-center rounded-xl border-2 border-dashed px-3 py-2 text-center transition"
+              :class="p.featured ? 'border-caramel/60 text-cream hover:border-caramel' : 'border-[#d8cfc6] hover:border-caramel-dark'"
+              :data-track="`demo-${p.id}`"
+            >
+              <span class="text-sm font-bold">{{ SV_LIVE.label[loc] }} {{ loc === 'ar' ? '↖' : '↗' }}</span>
+              <span class="text-xs" :class="p.featured ? 'text-cream/60' : 'text-muted'">{{ p.id === 'one' ? SV_LIVE.noteOne[loc] : SV_LIVE.note[loc] }}</span>
+            </a>
+            <a
               :href="waFor(p.name[loc])" target="_blank" rel="noopener"
-              class="mt-auto inline-flex h-11 items-center justify-center rounded-xl text-sm font-bold transition"
+              class="inline-flex h-11 items-center justify-center rounded-xl text-sm font-bold transition"
               :class="p.featured ? 'bg-caramel text-ink hover:brightness-110' : 'border border-line bg-paper-2 hover:border-[#d8cfc6]'"
               :data-track="`wa-${p.id}`"
             >{{ SV_HERO.cta[loc] }}</a>

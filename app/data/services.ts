@@ -101,6 +101,18 @@ export const SV_PACKAGES: Pkg[] = [
   },
 ]
 
+/** Live demo of each package (a fictional café), with a sandbox admin panel. */
+export const SV_LIVE = {
+  label: { ar: 'شاهد نموذجًا حيًا', en: 'See a live demo', tr: 'Canlı örneği gör' } as L,
+  note: { ar: 'مقهى وهمي، مع لوحة تحكم تجريبية', en: 'A fictional café, with a demo admin panel', tr: 'Hayali bir kafe, deneme paneliyle' } as L,
+  noteOne: { ar: 'مقهى وهمي، صفحة واحدة', en: 'A fictional café, one page', tr: 'Hayali bir kafe, tek sayfa' } as L,
+}
+export function demoUrl(id: string, loc: Locale) {
+  if (id === 'one') return 'https://demo1.promptjicode.com'
+  if (id === 'site') return `https://demo2.promptjicode.com${loc === 'tr' ? '' : '/en'}`
+  return `https://demo3.promptjicode.com${loc === 'tr' ? '' : `/${loc}`}`
+}
+
 export const SV_PKG_H = { ar: 'باقة تناسب ميزانيتك', en: 'A package for every budget', tr: 'Bütçenize uygun paketler' } as L
 
 export const SV_DEMO = { ar: 'موقع واحد بثلاث لغات، والعربية من اليمين لليسار', en: 'One site, three languages, Arabic right-to-left', tr: 'Tek site, üç dil, Arapça sağdan sola' } as L
