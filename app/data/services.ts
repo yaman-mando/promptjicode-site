@@ -108,9 +108,10 @@ export const SV_LIVE = {
   noteOne: { ar: 'مقهى وهمي، صفحة واحدة', en: 'A fictional café, one page', tr: 'Hayali bir kafe, tek sayfa' } as L,
 }
 export function demoUrl(id: string, loc: Locale) {
-  if (id === 'one') return 'https://demo1.promptjicode.com'
-  if (id === 'site') return `https://demo2.promptjicode.com${loc === 'tr' ? '' : '/en'}`
-  return `https://demo3.promptjicode.com${loc === 'tr' ? '' : `/${loc}`}`
+  // Each demo opens in the visitor's language. demo2's root is Arabic; the others' is Turkish.
+  if (id === 'site') return `https://demo2.promptjicode.com${loc === 'ar' ? '' : `/${loc}`}`
+  const host = id === 'one' ? 'demo1' : 'demo3'
+  return `https://${host}.promptjicode.com${loc === 'tr' ? '' : `/${loc}`}`
 }
 
 export const SV_PKG_H = { ar: 'باقة تناسب ميزانيتك', en: 'A package for every budget', tr: 'Bütçenize uygun paketler' } as L
