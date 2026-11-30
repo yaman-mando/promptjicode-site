@@ -229,16 +229,21 @@ useSeoMeta({
           </div>
         </article>
 
-        <div class="mt-20">
-          <h3 v-reveal class="mb-6 text-xl font-bold">{{ t('portfolio.moreH') }}</h3>
-          <div class="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-5">
-            <a v-for="w in MORE_WORK" :key="w.id" :href="w.url" target="_blank" rel="noopener" class="group flex flex-col gap-2">
-              <div class="overflow-hidden rounded-lg border border-line bg-paper-2 transition duration-300 group-hover:-translate-y-0.5">
-                <img :src="w.image[loc]" :alt="w.name[loc]" width="800" height="500" loading="lazy" class="block aspect-[16/10] w-full object-cover object-top">
+        <div v-reveal class="mt-20 rounded-2xl border border-line bg-paper-2 p-5 md:p-7">
+          <h3 class="mb-5 text-xl font-bold">{{ t('portfolio.moreH') }}</h3>
+          <div class="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 md:mx-0 md:grid md:grid-cols-5 md:overflow-visible md:px-0 md:pb-0">
+            <a
+              v-for="w in MORE_WORK" :key="w.id" :href="w.url" target="_blank" rel="noopener"
+              class="group flex w-[62%] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-line bg-white transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-18px_rgba(29,22,17,.35)] md:w-auto"
+            >
+              <div class="flex h-6 items-center gap-1 border-b border-line px-2" dir="ltr">
+                <i class="size-1.5 rounded-full bg-[#e9e2da]" /><i class="size-1.5 rounded-full bg-[#e9e2da]" /><i class="size-1.5 rounded-full bg-[#e9e2da]" />
+                <span class="ms-1.5 truncate font-mono text-[10px] text-muted">{{ w.label }}</span>
               </div>
-              <div>
+              <img :src="w.image[loc]" :alt="w.name[loc]" width="800" height="500" loading="lazy" class="block aspect-[16/10] w-full object-cover object-top">
+              <div class="flex flex-1 flex-col gap-0.5 border-t border-line p-3">
                 <p class="text-sm font-bold leading-snug group-hover:text-caramel-dark">{{ w.name[loc] }}</p>
-                <p class="text-xs text-muted">{{ w.kind[loc] }}</p>
+                <p class="text-xs leading-snug text-muted">{{ w.kind[loc] }}</p>
               </div>
             </a>
           </div>
