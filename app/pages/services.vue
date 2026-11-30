@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Locale } from '~/data/channel'
 import { PERSON } from '~/data/portfolio'
-import { SV_CARE, SV_CUR, SV_DEMO, SV_END, SV_EXTRA, SV_EXTRA_H, SV_FAQ, SV_FAQ_H, SV_HERO, SV_LIVE, SV_META, demoUrl, SV_NAV, SV_PACKAGES, SV_PKG_H, SV_STEPS, SV_STEPS_H, SV_WHY, SV_WORK, SV_WORK_H } from '~/data/services'
+import { SV_CARE, SV_CUR, SV_DEMO, SV_END, SV_EXTRA, SV_EXTRA_H, SV_FAQ, SV_FAQ_H, SV_HERO, SV_LIVE, SV_META, demoUrl, qrDemoUrl, SV_NAV, SV_PACKAGES, SV_PKG_H, SV_STEPS, SV_STEPS_H, SV_WHY, SV_WORK, SV_WORK_H } from '~/data/services'
 
 const { locale } = useI18n()
 const localePath = useLocalePath()
@@ -131,12 +131,24 @@ useHead({ link: [{ rel: 'icon', type: 'image/svg+xml', href: '/img/promptjiweb-m
         <h2 class="h2 !mb-3">{{ SV_EXTRA_H.title[loc] }}</h2>
         <p class="mb-10 text-[15px] text-muted">{{ SV_EXTRA_H.note[loc] }}</p>
         <div class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          <a v-for="x in SV_EXTRA" :key="x.id" :href="waFor(x.title[loc])" target="_blank" rel="noopener" class="group flex flex-col gap-3 rounded-2xl outline-offset-4" :data-track="`wa-extra-${x.id}`">
-            <span class="spot-tile transition group-hover:-rotate-3"><ServiceSpot :id="x.icon" /></span>
-            <h3 class="font-bold leading-snug"><BidiText plain :text="x.title[loc]" /></h3>
-            <p class="text-[14.5px] leading-relaxed text-[#4a3f36]"><BidiText plain :text="x.text[loc]" /></p>
-            <span class="mt-auto text-sm font-bold text-caramel-dark underline-offset-4 group-hover:underline">{{ SV_EXTRA_H.ask[loc] }}</span>
-          </a>
+          <template v-for="x in SV_EXTRA" :key="x.id">
+            <!-- The QR menu card has a live demo, so it holds two links instead of being one. -->
+            <div v-if="x.id === 'menu'" class="flex flex-col gap-3">
+              <span class="spot-tile"><ServiceSpot :id="x.icon" /></span>
+              <h3 class="font-bold leading-snug"><BidiText plain :text="x.title[loc]" /></h3>
+              <p class="text-[14.5px] leading-relaxed text-[#4a3f36]"><BidiText plain :text="x.text[loc]" /></p>
+              <div class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2">
+                <a :href="qrDemoUrl(loc)" target="_blank" rel="noopener" class="rounded-full bg-ink px-3.5 py-1.5 text-sm font-bold text-cream hover:bg-caramel-dark" data-track="demo-qrmenu">{{ SV_LIVE.label[loc] }} {{ loc === 'ar' ? '↖' : '↗' }}</a>
+                <a :href="waFor(x.title[loc])" target="_blank" rel="noopener" class="text-sm font-bold text-caramel-dark underline-offset-4 hover:underline" :data-track="`wa-extra-${x.id}`">{{ SV_EXTRA_H.ask[loc] }}</a>
+              </div>
+            </div>
+            <a v-else :href="waFor(x.title[loc])" target="_blank" rel="noopener" class="group flex flex-col gap-3 rounded-2xl outline-offset-4" :data-track="`wa-extra-${x.id}`">
+              <span class="spot-tile transition group-hover:-rotate-3"><ServiceSpot :id="x.icon" /></span>
+              <h3 class="font-bold leading-snug"><BidiText plain :text="x.title[loc]" /></h3>
+              <p class="text-[14.5px] leading-relaxed text-[#4a3f36]"><BidiText plain :text="x.text[loc]" /></p>
+              <span class="mt-auto text-sm font-bold text-caramel-dark underline-offset-4 group-hover:underline">{{ SV_EXTRA_H.ask[loc] }}</span>
+            </a>
+          </template>
         </div>
       </section>
 

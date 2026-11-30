@@ -133,6 +133,8 @@ export const SV_CUR = {
   label: { ar: 'العملة', en: 'Currency', tr: 'Para birimi' } as L,
 }
 
+export const qrDemoUrl = (loc: Locale) => `https://qrmenu.promptjicode.com${loc === 'tr' ? '' : `/${loc}`}`
+
 export const SV_EXTRA_H = {
   kicker: { ar: 'خدمات إضافية', en: 'Extra services', tr: 'Ek hizmetler' } as L,
   title: { ar: 'كل ما يحتاجه عملك ليظهر على الإنترنت', en: 'Everything your business needs to be found online', tr: 'İşletmenizin internette görünmesi için gereken her şey' } as L,
@@ -155,7 +157,7 @@ export const SV_EXTRA: { id: string, icon: string, title: L, text: L }[] = [
     text: { ar: 'لوحة لإدارة المحتوى أو الطلبات أو الحجوزات أو الزبائن، مصممة على طريقة عملك.', en: 'A dashboard to manage content, orders, bookings or customers, built around the way you work.', tr: 'İçerik, sipariş, rezervasyon ya da müşterileri yönetmek için, çalışma şeklinize göre bir panel.' } },
   { id: 'menu', icon: 'menu',
     title: { ar: 'منيو رقمي للمطاعم (QR)', en: 'Digital QR menu for restaurants', tr: 'Restoranlar için QR menü' },
-    text: { ar: 'منيو بعدة لغات يفتح من رمز QR على الطاولة، مع الأسعار ومسببات الحساسية، وتعدّله بنفسك.', en: 'A multilingual menu opened from a QR code on the table, with prices and allergens, which you can edit yourself.', tr: 'Masadaki QR kodla açılan çok dilli menü; fiyatlar ve alerjenlerle, kendiniz düzenleyebilirsiniz.' } },
+    text: { ar: 'منيو بعدة لغات من رمز QR على الطاولة: الزبون يركّب وجبته ويرى سعراتها، ويطلب من طاولته، والطلب يصل إلى شاشة المطبخ.', en: 'A multilingual menu from the QR code on the table: guests build their meal, see its calories and order from the table, straight to the kitchen screen.', tr: 'Masadaki QR koddan çok dilli menü: misafir yemeğini kendisi oluşturur, kalorisini görür, masadan sipariş verir; sipariş mutfak ekranına düşer.' } },
   { id: 'email', icon: 'email',
     title: { ar: 'بريد رسمي باسم عملك', en: 'Business email', tr: 'Kurumsal e-posta' },
     text: { ar: 'بريد مثل info@yourbusiness.com يمنح عملك ثقة أكبر من بريد مجاني.', en: 'An address like info@yourbusiness.com looks far more trustworthy than a free one.', tr: 'info@isletmeniz.com gibi bir adres, ücretsiz e-postadan çok daha güven verir.' } },
