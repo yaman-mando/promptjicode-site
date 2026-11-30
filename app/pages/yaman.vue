@@ -229,13 +229,11 @@ useSeoMeta({
           </div>
         </article>
 
-        <div v-reveal class="mt-20 rounded-2xl border border-line bg-paper-2 p-5 md:p-7">
-          <h3 class="mb-5 text-xl font-bold">{{ t('portfolio.moreH') }}</h3>
-          <div class="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 md:mx-0 md:grid md:grid-cols-5 md:overflow-visible md:px-0 md:pb-0">
-            <a
-              v-for="w in MORE_WORK" :key="w.id" :href="w.url" target="_blank" rel="noopener"
-              class="group flex w-[62%] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-line bg-white transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-18px_rgba(29,22,17,.35)] md:w-auto"
-            >
+        <div class="mt-20">
+          <h3 v-reveal class="mb-5 text-xl font-bold">{{ t('portfolio.moreH') }}</h3>
+          <!-- Desktop: one row of five -->
+          <div class="hidden grid-cols-5 gap-3 md:grid">
+            <a v-for="w in MORE_WORK" :key="w.id" :href="w.url" target="_blank" rel="noopener" class="group flex flex-col overflow-hidden rounded-xl border border-line bg-white transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-18px_rgba(29,22,17,.35)]">
               <div class="flex h-6 items-center gap-1 border-b border-line px-2" dir="ltr">
                 <i class="size-1.5 rounded-full bg-[#e9e2da]" /><i class="size-1.5 rounded-full bg-[#e9e2da]" /><i class="size-1.5 rounded-full bg-[#e9e2da]" />
                 <span class="ms-1.5 truncate font-mono text-[10px] text-muted">{{ w.label }}</span>
@@ -246,6 +244,28 @@ useSeoMeta({
                 <p class="text-xs leading-snug text-muted">{{ w.kind[loc] }}</p>
               </div>
             </a>
+          </div>
+          <!-- Mobile: full-width strip that scrolls by itself, pauses on touch -->
+          <div class="bleed overflow-hidden md:hidden" dir="ltr">
+            <div class="marquee flex w-max">
+              <a
+                v-for="(w, k) in [...MORE_WORK, ...MORE_WORK]" :key="k" :href="w.url" target="_blank" rel="noopener"
+                :aria-hidden="k >= MORE_WORK.length ? 'true' : undefined" :tabindex="k >= MORE_WORK.length ? -1 : undefined"
+                class="w-[230px] shrink-0 pe-3"
+              >
+                <div class="flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white" :dir="loc === 'ar' ? 'rtl' : 'ltr'">
+                  <div class="flex h-6 items-center gap-1 border-b border-line px-2" dir="ltr">
+                    <i class="size-1.5 rounded-full bg-[#e9e2da]" /><i class="size-1.5 rounded-full bg-[#e9e2da]" /><i class="size-1.5 rounded-full bg-[#e9e2da]" />
+                    <span class="ms-1.5 truncate font-mono text-[10px] text-muted">{{ w.label }}</span>
+                  </div>
+                  <img :src="w.image[loc]" :alt="k >= MORE_WORK.length ? '' : w.name[loc]" width="800" height="500" loading="lazy" class="block aspect-[16/10] w-full object-cover object-top">
+                  <div class="flex flex-1 flex-col gap-0.5 border-t border-line p-3">
+                    <p class="text-sm font-bold leading-snug">{{ w.name[loc] }}</p>
+                    <p class="text-xs leading-snug text-muted">{{ w.kind[loc] }}</p>
+                  </div>
+                </div>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -381,4 +401,12 @@ useSeoMeta({
 @keyframes blink { 50% { opacity: 0; } }
 .fade-enter-active, .fade-leave-active { transition: opacity 0.2s; }
 .fade-enter-from, .fade-leave-to { opacity: 0; }
+.bleed { margin-inline: calc(50% - 50vw); }
+.marquee { animation: marquee 32s linear infinite; }
+.bleed:hover .marquee, .bleed:active .marquee, .bleed:focus-within .marquee { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .bleed { overflow-x: auto; }
+  .marquee { animation: none; }
+}
 </style>
