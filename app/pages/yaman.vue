@@ -246,27 +246,21 @@ useSeoMeta({
             </a>
           </div>
           <!-- Mobile: full-width strip that scrolls by itself, pauses on touch -->
-          <div class="bleed overflow-hidden md:hidden" dir="ltr">
-            <div class="marquee flex w-max">
-              <a
-                v-for="(w, k) in [...MORE_WORK, ...MORE_WORK]" :key="k" :href="w.url" target="_blank" rel="noopener"
-                :aria-hidden="k >= MORE_WORK.length ? 'true' : undefined" :tabindex="k >= MORE_WORK.length ? -1 : undefined"
-                class="w-[230px] shrink-0 pe-3"
-              >
-                <div class="flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white" :dir="loc === 'ar' ? 'rtl' : 'ltr'">
-                  <div class="flex h-6 items-center gap-1 border-b border-line px-2" dir="ltr">
-                    <i class="size-1.5 rounded-full bg-[#e9e2da]" /><i class="size-1.5 rounded-full bg-[#e9e2da]" /><i class="size-1.5 rounded-full bg-[#e9e2da]" />
-                    <span class="ms-1.5 truncate font-mono text-[10px] text-muted">{{ w.label }}</span>
-                  </div>
-                  <img :src="w.image[loc]" :alt="k >= MORE_WORK.length ? '' : w.name[loc]" width="800" height="500" loading="lazy" class="block aspect-[16/10] w-full object-cover object-top">
-                  <div class="flex flex-1 flex-col gap-0.5 border-t border-line p-3">
-                    <p class="text-sm font-bold leading-snug">{{ w.name[loc] }}</p>
-                    <p class="text-xs leading-snug text-muted">{{ w.kind[loc] }}</p>
-                  </div>
+          <AutoStrip :items="MORE_WORK" class="md:hidden">
+            <template #default="{ item: w, clone }">
+              <a :href="w.url" target="_blank" rel="noopener" :tabindex="clone ? -1 : undefined" class="flex h-full w-[230px] flex-col overflow-hidden rounded-xl border border-line bg-white" :dir="loc === 'ar' ? 'rtl' : 'ltr'" draggable="false">
+                <div class="flex h-6 items-center gap-1 border-b border-line px-2" dir="ltr">
+                  <i class="size-1.5 rounded-full bg-[#e9e2da]" /><i class="size-1.5 rounded-full bg-[#e9e2da]" /><i class="size-1.5 rounded-full bg-[#e9e2da]" />
+                  <span class="ms-1.5 truncate font-mono text-[10px] text-muted">{{ w.label }}</span>
+                </div>
+                <img :src="w.image[loc]" :alt="clone ? '' : w.name[loc]" width="800" height="500" loading="lazy" draggable="false" class="block aspect-[16/10] w-full object-cover object-top">
+                <div class="flex flex-1 flex-col gap-0.5 border-t border-line p-3">
+                  <p class="text-sm font-bold leading-snug">{{ w.name[loc] }}</p>
+                  <p class="text-xs leading-snug text-muted">{{ w.kind[loc] }}</p>
                 </div>
               </a>
-            </div>
-          </div>
+            </template>
+          </AutoStrip>
         </div>
       </section>
 
@@ -401,12 +395,4 @@ useSeoMeta({
 @keyframes blink { 50% { opacity: 0; } }
 .fade-enter-active, .fade-leave-active { transition: opacity 0.2s; }
 .fade-enter-from, .fade-leave-to { opacity: 0; }
-.bleed { margin-inline: calc(50% - 50vw); }
-.marquee { animation: marquee 32s linear infinite; }
-.bleed:hover .marquee, .bleed:active .marquee, .bleed:focus-within .marquee { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) {
-  .bleed { overflow-x: auto; }
-  .marquee { animation: none; }
-}
 </style>

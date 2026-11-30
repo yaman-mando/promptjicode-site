@@ -134,7 +134,24 @@ useHead({ link: [{ rel: 'icon', type: 'image/svg+xml', href: '/img/promptjiweb-m
       <!-- Work -->
       <section id="work" class="pt-24">
         <h2 class="h2">{{ SV_WORK_H.title[loc] }}</h2>
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <AutoStrip :items="SV_WORK" class="md:hidden">
+          <template #default="{ item: w, clone }">
+            <a :href="w.url" target="_blank" rel="noopener" :tabindex="clone ? -1 : undefined" class="flex w-[270px] flex-col gap-3" :dir="loc === 'ar' ? 'rtl' : 'ltr'" draggable="false">
+              <div class="overflow-hidden rounded-xl border border-line bg-paper-2">
+                <div class="flex h-7 items-center gap-1 border-b border-line bg-white px-2.5" dir="ltr">
+                  <i class="size-2 rounded-full bg-[#e9e2da]" /><i class="size-2 rounded-full bg-[#e9e2da]" /><i class="size-2 rounded-full bg-[#e9e2da]" />
+                  <span class="ms-2 truncate font-mono text-[10.5px] text-muted">{{ w.label }}</span>
+                </div>
+                <img :src="w.image[loc]" :alt="clone ? '' : w.name[loc]" width="1440" height="900" loading="lazy" draggable="false" class="block aspect-[16/10] w-full object-cover object-top">
+              </div>
+              <div>
+                <h3 class="font-bold" :dir="w.id === 'interview' ? 'ltr' : undefined" :class="w.id === 'interview' && loc === 'ar' ? 'text-end' : ''">{{ w.name[loc] }}</h3>
+                <p class="text-sm text-muted">{{ w.kind[loc] }} <span class="ltr font-semibold text-caramel-dark">({{ w.kpi[loc] }})</span></p>
+              </div>
+            </a>
+          </template>
+        </AutoStrip>
+        <div class="hidden gap-6 md:grid md:grid-cols-2 lg:grid-cols-4">
           <a v-for="w in SV_WORK" :key="w.id" :href="w.url" target="_blank" rel="noopener" class="group flex flex-col gap-3">
             <div class="overflow-hidden rounded-xl border border-line bg-paper-2 shadow-[0_20px_40px_-24px_rgba(29,22,17,.3)] transition duration-300 group-hover:-translate-y-1">
               <div class="flex h-7 items-center gap-1 border-b border-line bg-white px-2.5" dir="ltr">
