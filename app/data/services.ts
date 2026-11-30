@@ -193,6 +193,46 @@ export const SV_WORK: { id: string, name: L, kind: L, kpi: L, url: string, label
     url: 'https://interview.promptjicode.com', label: 'interview.promptjicode.com',
     image: { ar: '/img/work/interview-ar.webp', en: '/img/work/interview-en.webp', tr: '/img/work/interview-tr.webp' },
   },
+  {
+    id: 'huda',
+    name: { ar: 'مدارس هدى', en: 'Hüda Schools', tr: 'Hüda Okulları' },
+    kind: { ar: 'مدارس خاصة · إسطنبول', en: 'Private schools · Istanbul', tr: 'Özel okul · İstanbul' },
+    kpi: { ar: 'AR · EN · TR', en: 'EN · AR · TR', tr: 'TR · EN · AR' },
+    url: 'https://hudaschools.net', label: 'hudaschools.net',
+    image: { ar: '/img/work/hudaschools.webp', en: '/img/work/hudaschools.webp', tr: '/img/work/hudaschools.webp' },
+  },
+  {
+    id: 'anwar',
+    name: { ar: 'وقف أنوار القرآن', en: 'Anwar Al-Quran Foundation', tr: 'Envar El Kur’an Vakfı' },
+    kind: { ar: 'وقف تعليمي وخيري', en: 'Education and charity foundation', tr: 'Eğitim ve yardım vakfı' },
+    kpi: { ar: 'AR · TR · EN', en: 'EN · AR · TR', tr: 'TR · AR · EN' },
+    url: 'https://anwaralquran.com', label: 'anwaralquran.com',
+    image: { ar: '/img/work/anwaralquran.webp', en: '/img/work/anwaralquran.webp', tr: '/img/work/anwaralquran.webp' },
+  },
+  {
+    id: 'damascusv',
+    name: { ar: 'صوت العاصمة', en: 'Sawt Al-Asima', tr: 'Sawt Al-Asima' },
+    kind: { ar: 'موقع أخبار · سوريا', en: 'News site · Syria', tr: 'Haber sitesi · Suriye' },
+    kpi: { ar: 'عربي', en: 'Arabic', tr: 'Arapça' },
+    url: 'https://damascusv.com', label: 'damascusv.com',
+    image: { ar: '/img/work/damascusv.webp', en: '/img/work/damascusv.webp', tr: '/img/work/damascusv.webp' },
+  },
+  {
+    id: 'lugat',
+    name: { ar: 'مركز لغات للترجمة', en: 'Lügat Translation Center', tr: 'Lügat Çeviri Merkezi' },
+    kind: { ar: 'مركز ترجمة · إسطنبول', en: 'Translation center · Istanbul', tr: 'Çeviri merkezi · İstanbul' },
+    kpi: { ar: 'AR · TR · EN', en: 'EN · TR · AR', tr: 'TR · EN · AR' },
+    url: 'https://lugatcenter.com', label: 'lugatcenter.com',
+    image: { ar: '/img/work/lugatcenter.webp', en: '/img/work/lugatcenter.webp', tr: '/img/work/lugatcenter.webp' },
+  },
+  {
+    id: 'dunya',
+    name: { ar: 'مكتب دنيا للترجمة', en: 'Dünya Translation Office', tr: 'Dünya Tercüme Bürosu' },
+    kind: { ar: 'مكتب ترجمة محلّفة · إسطنبول', en: 'Sworn translation office · Istanbul', tr: 'Yeminli tercüme bürosu · İstanbul' },
+    kpi: { ar: 'حاسبة أسعار', en: 'Price calculator', tr: 'Fiyat hesaplama' },
+    url: 'https://www.tercumanlik.com', label: 'tercumanlik.com',
+    image: { ar: '/img/work/tercumanlik.webp', en: '/img/work/tercumanlik.webp', tr: '/img/work/tercumanlik.webp' },
+  },
 ]
 
 export const SV_STEPS_H = {

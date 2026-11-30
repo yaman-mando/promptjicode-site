@@ -134,7 +134,7 @@ useHead({ link: [{ rel: 'icon', type: 'image/svg+xml', href: '/img/promptjiweb-m
       <!-- Work -->
       <section id="work" class="pt-24">
         <h2 class="h2">{{ SV_WORK_H.title[loc] }}</h2>
-        <div class="grid gap-6 md:grid-cols-3">
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <a v-for="w in SV_WORK" :key="w.id" :href="w.url" target="_blank" rel="noopener" class="group flex flex-col gap-3">
             <div class="overflow-hidden rounded-xl border border-line bg-paper-2 shadow-[0_20px_40px_-24px_rgba(29,22,17,.3)] transition duration-300 group-hover:-translate-y-1">
               <div class="flex h-7 items-center gap-1 border-b border-line bg-white px-2.5" dir="ltr">
