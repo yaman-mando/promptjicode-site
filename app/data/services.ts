@@ -165,7 +165,7 @@ export const SV_CARE = {
 
 export const SV_WORK_H = {
   kicker: { ar: 'أعمال سابقة', en: 'Previous work', tr: 'Önceki işler' } as L,
-  title: { ar: 'منصات يستخدمها عشرات الآلاف', en: 'Platforms used by tens of thousands', tr: 'On binlerce kişinin kullandığı platformlar' } as L,
+  title: { ar: 'مواقع ومنصات صمّمتها وبنيتها', en: 'Sites and platforms I designed and built', tr: 'Tasarlayıp geliştirdiğim siteler ve platformlar' } as L,
 }
 
 export const SV_WORK: { id: string, name: L, kind: L, kpi: L, url: string, label: string, image: L }[] = [

@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import type { Locale } from '~/data/channel'
 import { ABOUT, EDUCATION, JOBS, LANGUAGES, PERSON, PROJECTS, SERVICES, SKILLS, STATS } from '~/data/portfolio'
+import { SV_WORK } from '~/data/services'
+
+const MORE_WORK = SV_WORK.filter(w => ['huda', 'anwar', 'damascusv', 'lugat', 'dunya'].includes(w.id))
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
@@ -225,6 +228,21 @@ useSeoMeta({
             </ul>
           </div>
         </article>
+
+        <div class="mt-20">
+          <h3 v-reveal class="mb-6 text-xl font-bold">{{ t('portfolio.moreH') }}</h3>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-5">
+            <a v-for="w in MORE_WORK" :key="w.id" :href="w.url" target="_blank" rel="noopener" class="group flex flex-col gap-2">
+              <div class="overflow-hidden rounded-lg border border-line bg-paper-2 transition duration-300 group-hover:-translate-y-0.5">
+                <img :src="w.image[loc]" :alt="w.name[loc]" width="800" height="500" loading="lazy" class="block aspect-[16/10] w-full object-cover object-top">
+              </div>
+              <div>
+                <p class="text-sm font-bold leading-snug group-hover:text-caramel-dark">{{ w.name[loc] }}</p>
+                <p class="text-xs text-muted">{{ w.kind[loc] }}</p>
+              </div>
+            </a>
+          </div>
+        </div>
       </section>
 
       <!-- Skills -->
