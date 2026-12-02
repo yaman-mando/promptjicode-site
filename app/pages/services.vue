@@ -8,7 +8,7 @@ const localePath = useLocalePath()
 const loc = computed(() => locale.value as Locale)
 
 const wa = computed(() => `${PERSON.whatsapp}?text=${encodeURIComponent(SV_END.wa[loc.value])}`)
-const mailto = computed(() => `mailto:${PERSON.workEmail}?subject=${encodeURIComponent(SV_END.title[loc.value])}`)
+const mailto = computed(() => `mailto:${PERSON.email}?subject=${encodeURIComponent(SV_END.title[loc.value])}`)
 const open = ref<number | null>(0)
 const { currency, set: setCurrency } = useCurrency()
 const waFor = (what: string) => `${PERSON.whatsapp}?text=${encodeURIComponent(`${SV_END.wa[loc.value]} (${what})`)}`

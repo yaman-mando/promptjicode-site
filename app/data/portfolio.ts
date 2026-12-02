@@ -12,10 +12,7 @@ export const PERSON = {
     en: 'I build fast web platforms and mobile apps with full Arabic and English support, used by thousands of people.',
     tr: 'Arapça ve İngilizceyi tam destekleyen, binlerce kişinin kullandığı hızlı web platformları ve mobil uygulamalar geliştiriyorum.',
   } as L,
-  /** Personal email: only on the CV page (/yaman) */
-  email: 'yaman.mando.88@gmail.com',
-  /** Work email: everywhere else on the site (services, channel) */
-  workEmail: 'yaman@promptjicode.com',
+  email: 'yaman@promptjicode.com',
   phone: '+90 553 003 71 45',
   whatsapp: 'https://wa.me/905530037145',
   linkedin: 'https://www.linkedin.com/in/yaman-mando',
