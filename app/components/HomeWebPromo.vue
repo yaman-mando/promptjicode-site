@@ -20,7 +20,7 @@ const { currency } = useCurrency()
         <p class="max-w-[46ch] text-[17px] leading-relaxed text-[#4a3f36]">{{ SV_HOME.text[loc] }}</p>
         <NuxtLink :to="localePath('/services')" class="mt-1 rounded-xl bg-ink px-6 py-3 font-bold text-cream transition hover:bg-[#2a1d15]">{{ SV_HOME.cta[loc] }}</NuxtLink>
       </div>
-      <NuxtLink :to="localePath('/services')" class="grid gap-3 sm:grid-cols-3" :aria-label="SV_HOME.cta[loc]">
+      <NuxtLink :to="localePath('/services')" class="grid gap-3 sm:grid-cols-3">
         <div v-for="p in SV_PACKAGES" :key="p.id" class="flex flex-col gap-3 rounded-2xl p-4 transition hover:-translate-y-0.5" :class="p.featured ? 'bg-ink text-cream' : 'bg-white'">
           <span class="size-14 rounded-xl p-1" :class="p.featured ? 'bg-cream' : 'bg-[#f6efe6]'"><ServiceSpot :id="p.id" /></span>
           <b class="leading-snug">{{ p.name[loc] }}</b>

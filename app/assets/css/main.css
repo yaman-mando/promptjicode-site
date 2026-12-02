@@ -1,20 +1,33 @@
 @import "tailwindcss";
-@import "@fontsource/cairo/400.css";
-@import "@fontsource/cairo/600.css";
-@import "@fontsource/cairo/700.css";
-@import "@fontsource/cairo/800.css";
-@import "@fontsource/plus-jakarta-sans/400.css";
-@import "@fontsource/plus-jakarta-sans/600.css";
-@import "@fontsource/plus-jakarta-sans/700.css";
-@import "@fontsource/plus-jakarta-sans/800.css";
-@import "@fontsource/jetbrains-mono/400.css";
-@import "@fontsource/jetbrains-mono/700.css";
+/* Fonts: only the scripts the site uses (Arabic, Latin, and Latin Extended for Turkish) */
+@import "@fontsource/cairo/arabic-400.css";
+@import "@fontsource/cairo/latin-400.css";
+@import "@fontsource/cairo/latin-ext-400.css";
+@import "@fontsource/cairo/arabic-600.css";
+@import "@fontsource/cairo/latin-600.css";
+@import "@fontsource/cairo/latin-ext-600.css";
+@import "@fontsource/cairo/arabic-700.css";
+@import "@fontsource/cairo/latin-700.css";
+@import "@fontsource/cairo/latin-ext-700.css";
+@import "@fontsource/cairo/arabic-800.css";
+@import "@fontsource/cairo/latin-800.css";
+@import "@fontsource/cairo/latin-ext-800.css";
+@import "@fontsource/plus-jakarta-sans/latin-400.css";
+@import "@fontsource/plus-jakarta-sans/latin-ext-400.css";
+@import "@fontsource/plus-jakarta-sans/latin-600.css";
+@import "@fontsource/plus-jakarta-sans/latin-ext-600.css";
+@import "@fontsource/plus-jakarta-sans/latin-700.css";
+@import "@fontsource/plus-jakarta-sans/latin-ext-700.css";
+@import "@fontsource/plus-jakarta-sans/latin-800.css";
+@import "@fontsource/plus-jakarta-sans/latin-ext-800.css";
+@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "@fontsource/jetbrains-mono/latin-700.css";
 
 @theme {
   --color-ink: #120c09;
   --color-ink-2: #1c130d;
   --color-caramel: #e2a15c;
-  --color-caramel-dark: #b8762f;
+  --color-caramel-dark: #915b1d;
   --color-cream: #fbf1e4;
   --color-sand: #b9a593;
   --color-paper: #ffffff;

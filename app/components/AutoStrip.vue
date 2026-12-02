@@ -34,6 +34,18 @@ function wrap() {
   if (x !== box.scrollLeft) box.scrollLeft = x
 }
 
+// The frame loop only runs while the strip is on screen, so it costs nothing elsewhere on the page
+function start() {
+  if (raf || reduced) return
+  last = 0
+  raf = requestAnimationFrame(tick)
+}
+
+function stop() {
+  cancelAnimationFrame(raf)
+  raf = 0
+}
+
 function tick(now: number) {
   raf = requestAnimationFrame(tick)
   const box = el.value
@@ -66,7 +78,11 @@ onMounted(() => {
   document.addEventListener('pointerdown', onOutside, { passive: true })
   io = new IntersectionObserver(([entry]) => {
     visible = !!entry?.isIntersecting
-    if (!visible) release()
+    if (visible) start()
+    else {
+      release()
+      stop()
+    }
   })
   if (el.value) {
     io.observe(el.value)
@@ -74,11 +90,10 @@ onMounted(() => {
     pos = half()
     el.value.scrollLeft = pos
   }
-  raf = requestAnimationFrame(tick)
 })
 
 onBeforeUnmount(() => {
-  cancelAnimationFrame(raf)
+  stop()
   document.removeEventListener('pointerdown', onOutside)
   io?.disconnect()
 })

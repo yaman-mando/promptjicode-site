@@ -1,0 +1,11 @@
+# Build files have a hash in their name, so a new build gets new names: cache them for a year
+/_nuxt/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Images and icons: cache for a week (they keep their names when replaced)
+/img/*
+  Cache-Control: public, max-age=604800
+/*.webp
+  Cache-Control: public, max-age=604800
+/*.png
+  Cache-Control: public, max-age=604800

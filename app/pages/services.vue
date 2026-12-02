@@ -163,7 +163,7 @@ useHead({ link: [{ rel: 'icon', type: 'image/svg+xml', href: '/img/promptjiweb-m
                   <i class="size-2 rounded-full bg-[#e9e2da]" /><i class="size-2 rounded-full bg-[#e9e2da]" /><i class="size-2 rounded-full bg-[#e9e2da]" />
                   <span class="ms-2 truncate font-mono text-[10.5px] text-muted">{{ w.label }}</span>
                 </div>
-                <img :src="w.image[loc]" :alt="clone ? '' : w.name[loc]" width="1440" height="900" loading="lazy" draggable="false" class="block aspect-[16/10] w-full object-cover object-top">
+                <img :src="thumb(w.image[loc])" :srcset="thumbSet(w.image[loc])" sizes="(min-width: 768px) 260px, 270px" :alt="clone ? '' : w.name[loc]" width="600" height="375" loading="lazy" draggable="false" class="block aspect-[16/10] w-full object-cover object-top">
               </div>
               <div>
                 <h3 class="font-bold" :dir="w.id === 'interview' ? 'ltr' : undefined" :class="w.id === 'interview' && loc === 'ar' ? 'text-end' : ''">{{ w.name[loc] }}</h3>
@@ -179,7 +179,7 @@ useHead({ link: [{ rel: 'icon', type: 'image/svg+xml', href: '/img/promptjiweb-m
                 <i class="size-2 rounded-full bg-[#e9e2da]" /><i class="size-2 rounded-full bg-[#e9e2da]" /><i class="size-2 rounded-full bg-[#e9e2da]" />
                 <span class="ms-2 truncate font-mono text-[10.5px] text-muted">{{ w.label }}</span>
               </div>
-              <img :src="w.image[loc]" :alt="w.name[loc]" width="1440" height="900" loading="lazy" class="block aspect-[16/10] w-full object-cover object-top">
+              <img :src="thumb(w.image[loc])" :srcset="thumbSet(w.image[loc])" sizes="(min-width: 768px) 260px, 270px" :alt="w.name[loc]" width="600" height="375" loading="lazy" class="block aspect-[16/10] w-full object-cover object-top">
             </div>
             <div>
               <h3 class="font-bold" :dir="w.id === 'interview' ? 'ltr' : undefined" :class="w.id === 'interview' && loc === 'ar' ? 'text-end' : ''">{{ w.name[loc] }}</h3>
@@ -242,7 +242,7 @@ useHead({ link: [{ rel: 'icon', type: 'image/svg+xml', href: '/img/promptjiweb-m
 
 <style scoped>
 @reference "~/assets/css/main.css";
-.btn-wa { @apply inline-flex h-12 items-center gap-2 rounded-xl bg-[#25d366] px-5 text-[15px] font-bold text-white shadow-[0_10px_24px_-10px_rgba(37,211,102,.7)] transition hover:brightness-105; }
+.btn-wa { @apply inline-flex h-12 items-center gap-2 rounded-xl bg-[#15803d] px-5 text-[15px] font-bold text-white shadow-[0_10px_24px_-10px_rgba(21,128,61,.7)] transition hover:brightness-105; }
 .btn-ghost { @apply inline-flex h-12 items-center gap-2 rounded-xl border border-white/15 px-5 text-[15px] font-semibold text-cream transition hover:border-caramel; }
 .btn-wa :deep(svg) { width: 20px; height: 20px; }
 .h2 { @apply mb-10 text-3xl font-bold leading-snug tracking-tight text-balance sm:text-4xl; }

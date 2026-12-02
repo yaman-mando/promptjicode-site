@@ -33,8 +33,8 @@ useSeoMeta({
     <!-- Header -->
     <header class="sticky top-0 z-20 border-b border-white/5 bg-ink/80 backdrop-blur">
       <div class="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-5">
-        <NuxtLink :to="localePath('/')" class="flex shrink-0 items-center gap-2.5" dir="ltr">
-          <img src="/logo.png" alt="" width="34" height="34" class="size-8.5 rounded-full">
+        <NuxtLink :to="localePath('/')" class="flex shrink-0 items-center gap-2.5" dir="ltr" aria-label="PromptjiCode">
+          <img src="/logo-68.webp" alt="" width="34" height="34" class="size-8.5 rounded-full">
           <span class="text-lg font-extrabold max-[430px]:hidden">Promptji<span class="text-caramel">Code</span></span>
         </NuxtLink>
         <nav class="hidden gap-6 text-sm text-sand md:flex">
@@ -76,7 +76,7 @@ useSeoMeta({
             </a>
           </div>
         </div>
-        <img src="/avatar.webp" alt="PromptjiCode" width="320" height="320" class="mx-auto w-64 rounded-full shadow-[0_0_80px_-10px_rgba(226,161,92,.45)] sm:w-80">
+        <img src="/avatar-320.webp" srcset="/avatar-320.webp 320w, /avatar-448.webp 448w, /avatar.webp 560w" sizes="(min-width: 640px) 320px, 256px" fetchpriority="high" alt="PromptjiCode" width="320" height="320" class="mx-auto w-64 rounded-full shadow-[0_0_80px_-10px_rgba(226,161,92,.45)] sm:w-80">
       </section>
 
       <!-- Series -->
@@ -175,7 +175,7 @@ useSeoMeta({
       <!-- About -->
       <section id="about" class="py-12">
         <div class="flex flex-col gap-6 rounded-3xl border border-white/10 bg-white/[0.03] p-7 sm:flex-row sm:items-center md:p-10">
-          <img src="/avatar.webp" alt="" width="96" height="96" class="size-24 shrink-0 rounded-full">
+          <img src="/avatar-128.webp" alt="" width="96" height="96" loading="lazy" class="size-24 shrink-0 rounded-full">
           <div class="flex-1">
             <h2 class="text-2xl font-extrabold">{{ t('channel.aboutTitle') }}</h2>
             <p class="mt-2 max-w-2xl leading-relaxed text-cream/85"><BidiText :text="t('channel.aboutText')" /></p>

@@ -100,7 +100,7 @@ useSeoMeta({
       <section id="top" class="mx-auto grid max-w-5xl items-center gap-12 px-5 pt-16 pb-16 md:grid-cols-[1.25fr_1fr] md:pt-24 md:pb-20">
         <div class="hero-in flex flex-col gap-6">
           <div class="flex items-center gap-5">
-            <img src="/img/yaman.webp" :alt="PERSON.name[loc]" width="256" height="256" class="size-20 shrink-0 rounded-full object-cover shadow-[0_10px_30px_-10px_rgba(29,22,17,.45)] ring-4 ring-white sm:size-24">
+            <img src="/img/yaman-160.webp" srcset="/img/yaman-160.webp 160w, /img/yaman.webp 256w" sizes="96px" :alt="PERSON.name[loc]" width="256" height="256" class="size-20 shrink-0 rounded-full object-cover shadow-[0_10px_30px_-10px_rgba(29,22,17,.45)] ring-4 ring-white sm:size-24">
             <h1 class="text-5xl font-extrabold tracking-tight sm:text-6xl">{{ PERSON.name[loc] }}</h1>
           </div>
           <p class="max-w-[40ch] text-xl leading-relaxed text-muted sm:text-[22px]">
@@ -201,7 +201,7 @@ useSeoMeta({
               <i class="size-2.5 rounded-full bg-[#e9e2da]" /><i class="size-2.5 rounded-full bg-[#e9e2da]" /><i class="size-2.5 rounded-full bg-[#e9e2da]" />
               <span class="ms-3 rounded-md bg-paper-2 px-2.5 py-0.5 font-mono text-xs text-muted">{{ p.urlLabel }}</span>
             </div>
-            <img :src="p.image" :alt="p.imageAlt" width="1440" height="900" loading="lazy" class="block h-auto w-full transition duration-500 group-hover:scale-[1.015]">
+            <img :src="p.image" :srcset="`${p.image.replace('.webp', '-800.webp')} 800w, ${p.image} 1440w`" sizes="(min-width: 1024px) 560px, 100vw" :alt="p.imageAlt" width="1440" height="900" loading="lazy" class="block h-auto w-full transition duration-500 group-hover:scale-[1.015]">
           </button>
 
           <div class="grid gap-10 md:grid-cols-[5fr_7fr]">
@@ -238,7 +238,7 @@ useSeoMeta({
                 <i class="size-1.5 rounded-full bg-[#e9e2da]" /><i class="size-1.5 rounded-full bg-[#e9e2da]" /><i class="size-1.5 rounded-full bg-[#e9e2da]" />
                 <span class="ms-1.5 truncate font-mono text-[10px] text-muted">{{ w.label }}</span>
               </div>
-              <img :src="w.image[loc]" :alt="w.name[loc]" width="800" height="500" loading="lazy" class="block aspect-[16/10] w-full object-cover object-top">
+              <img :src="thumb(w.image[loc])" :srcset="thumbSet(w.image[loc])" sizes="(min-width: 768px) 200px, 230px" :alt="w.name[loc]" width="600" height="375" loading="lazy" class="block aspect-[16/10] w-full object-cover object-top">
               <div class="flex flex-1 flex-col gap-0.5 border-t border-line p-3">
                 <p class="text-sm font-bold leading-snug group-hover:text-caramel-dark">{{ w.name[loc] }}</p>
                 <p class="text-xs leading-snug text-muted">{{ w.kind[loc] }}</p>
@@ -253,7 +253,7 @@ useSeoMeta({
                   <i class="size-1.5 rounded-full bg-[#e9e2da]" /><i class="size-1.5 rounded-full bg-[#e9e2da]" /><i class="size-1.5 rounded-full bg-[#e9e2da]" />
                   <span class="ms-1.5 truncate font-mono text-[10px] text-muted">{{ w.label }}</span>
                 </div>
-                <img :src="w.image[loc]" :alt="clone ? '' : w.name[loc]" width="800" height="500" loading="lazy" draggable="false" class="block aspect-[16/10] w-full object-cover object-top">
+                <img :src="thumb(w.image[loc])" :srcset="thumbSet(w.image[loc])" sizes="(min-width: 768px) 200px, 230px" :alt="clone ? '' : w.name[loc]" width="600" height="375" loading="lazy" draggable="false" class="block aspect-[16/10] w-full object-cover object-top">
                 <div class="flex flex-1 flex-col gap-0.5 border-t border-line p-3">
                   <p class="text-sm font-bold leading-snug">{{ w.name[loc] }}</p>
                   <p class="text-xs leading-snug text-muted">{{ w.kind[loc] }}</p>
@@ -323,7 +323,7 @@ useSeoMeta({
 
       <!-- Channel -->
       <section v-reveal class="mt-16 flex flex-col items-start gap-4 rounded-2xl bg-ink p-7 text-cream sm:flex-row sm:items-center md:p-9">
-        <img src="/avatar.webp" alt="" width="64" height="64" class="size-16 rounded-full">
+        <img src="/avatar-128.webp" alt="" width="64" height="64" loading="lazy" class="size-16 rounded-full">
         <div class="flex-1">
           <p class="font-bold text-caramel">{{ t('portfolio.channel') }}</p>
           <p class="text-cream/85">{{ t('portfolio.channelText') }}</p>
@@ -391,7 +391,7 @@ useSeoMeta({
 .hero-in { animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .hero-in-late { animation: rise 0.7s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .caret { color: var(--color-caramel); animation: blink 1.1s steps(2) infinite; }
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { transform: translateY(14px); } to { transform: none; } }
 @keyframes blink { 50% { opacity: 0; } }
 .fade-enter-active, .fade-leave-active { transition: opacity 0.2s; }
 .fade-enter-from, .fade-leave-to { opacity: 0; }

@@ -5,6 +5,8 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   modules: ['@nuxtjs/i18n'],
   css: ['~/assets/css/main.css'],
+  // Put the CSS inside the HTML so the first paint does not wait for a separate stylesheet
+  features: { inlineStyles: true },
   vite: { plugins: [tailwindcss()] },
 
   app: {
