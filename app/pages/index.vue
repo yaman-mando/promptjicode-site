@@ -18,6 +18,11 @@ const interviewUrl = computed(() => (loc.value === 'ar' ? INTERVIEW_SITE : `${IN
 // The menu calculator's default language is Turkish (/), Arabic and English have their own paths
 const menuUrl = computed(() => `${MENU_SITE}${loc.value === 'tr' ? '/' : `/${loc.value}/`}`)
 
+// The avatar is the largest thing on the first screen: start loading it from the <head>
+useHead({
+  link: [{ rel: 'preload', as: 'image', href: '/avatar-320.webp', imagesrcset: '/avatar-320.webp 320w, /avatar-448.webp 448w, /avatar.webp 560w', imagesizes: '(min-width: 640px) 320px, 256px', fetchpriority: 'high' }],
+})
+
 useSeoMeta({
   title: () => t('channel.title'),
   description: () => t('channel.metaDesc'),

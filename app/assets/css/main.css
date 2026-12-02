@@ -1,25 +1,7 @@
 @import "tailwindcss";
-/* Fonts: only the scripts the site uses (Arabic, Latin, and Latin Extended for Turkish) */
-@import "@fontsource/cairo/arabic-400.css";
-@import "@fontsource/cairo/latin-400.css";
-@import "@fontsource/cairo/latin-ext-400.css";
-@import "@fontsource/cairo/arabic-600.css";
-@import "@fontsource/cairo/latin-600.css";
-@import "@fontsource/cairo/latin-ext-600.css";
-@import "@fontsource/cairo/arabic-700.css";
-@import "@fontsource/cairo/latin-700.css";
-@import "@fontsource/cairo/latin-ext-700.css";
-@import "@fontsource/cairo/arabic-800.css";
-@import "@fontsource/cairo/latin-800.css";
-@import "@fontsource/cairo/latin-ext-800.css";
-@import "@fontsource/plus-jakarta-sans/latin-400.css";
-@import "@fontsource/plus-jakarta-sans/latin-ext-400.css";
-@import "@fontsource/plus-jakarta-sans/latin-600.css";
-@import "@fontsource/plus-jakarta-sans/latin-ext-600.css";
-@import "@fontsource/plus-jakarta-sans/latin-700.css";
-@import "@fontsource/plus-jakarta-sans/latin-ext-700.css";
-@import "@fontsource/plus-jakarta-sans/latin-800.css";
-@import "@fontsource/plus-jakarta-sans/latin-ext-800.css";
+/* Fonts: variable fonts (one file per script covers every weight). Latin Extended is for Turkish and the ₺ sign */
+@import "@fontsource-variable/cairo/wght.css";
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
 @import "@fontsource/jetbrains-mono/latin-400.css";
 @import "@fontsource/jetbrains-mono/latin-700.css";
 
@@ -35,8 +17,8 @@
   --color-text: #1d1611;
   --color-muted: #6f6257;
   --color-line: #ece6df;
-  --font-sans: "Cairo", system-ui, sans-serif;
-  --font-latin: "Plus Jakarta Sans", "Cairo", system-ui, sans-serif;
+  --font-sans: "Cairo Variable", system-ui, sans-serif;
+  --font-latin: "Plus Jakarta Sans Variable", "Cairo Variable", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 

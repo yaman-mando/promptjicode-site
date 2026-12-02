@@ -13,6 +13,7 @@ let pos = 0
 let held = false
 let visible = false
 let reduced = false
+let placed = false
 
 const half = () => (el.value ? el.value.scrollWidth / 2 : 0)
 
@@ -78,18 +79,20 @@ onMounted(() => {
   document.addEventListener('pointerdown', onOutside, { passive: true })
   io = new IntersectionObserver(([entry]) => {
     visible = !!entry?.isIntersecting
+    // First time on screen: start on the second copy so a swipe backwards has room too.
+    // Measured here and not in onMounted, so loading the page never forces an early layout.
+    if (visible && !placed && el.value) {
+      placed = true
+      pos = half()
+      el.value.scrollLeft = pos
+    }
     if (visible) start()
     else {
       release()
       stop()
     }
   })
-  if (el.value) {
-    io.observe(el.value)
-    // Start on the second copy so a swipe backwards has room too
-    pos = half()
-    el.value.scrollLeft = pos
-  }
+  if (el.value) io.observe(el.value)
 })
 
 onBeforeUnmount(() => {
