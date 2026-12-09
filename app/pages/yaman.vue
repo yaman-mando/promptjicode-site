@@ -209,7 +209,7 @@ useSeoMeta({
               <span class="font-mono text-sm text-caramel-dark" dir="ltr" :class="loc === 'ar' ? 'text-end' : ''">0{{ i + 1 }}</span>
               <h3 class="text-3xl font-bold" :dir="p.id === 'promptjicode' ? 'ltr' : undefined" :class="p.id === 'promptjicode' && loc === 'ar' ? 'text-end' : ''">{{ p.name[loc] }}</h3>
               <p class="text-muted">{{ p.kind[loc] }}</p>
-              <div class="flex items-baseline gap-2">
+              <div v-if="p.kpiValue && p.kpiLabel" class="flex items-baseline gap-2">
                 <strong class="ltr font-latin text-3xl font-bold text-caramel-dark tabular-nums">{{ p.kpiValue }}</strong>
                 <span class="text-sm text-muted">{{ p.kpiLabel[loc] }}</span>
               </div>
