@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Locale } from '~/data/channel'
-import { GIT_EPISODES, HERO, INTERVIEW_EPISODES, INTERVIEW_SITE, MENU_SITE, REELS, REPO, SERIES, SOCIALS } from '~/data/channel'
+import { EMTIHANI_SITE, GIT_EPISODES, HERO, INTERVIEW_EPISODES, INTERVIEW_SITE, MENU_SITE, REELS, REPO, SERIES, SOCIALS } from '~/data/channel'
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
@@ -171,6 +171,18 @@ useSeoMeta({
             <span class="mt-1.5 block max-w-2xl leading-relaxed text-cream/80">{{ t('channel.menuDesc') }}</span>
           </span>
           <span class="shrink-0 font-bold text-caramel group-hover:underline">{{ t('channel.menuCta') }} {{ loc === 'ar' ? '←' : '→' }}</span>
+        </a>
+        <!-- Third tool: Emtihani, practice questions on the Syrian school books (Arabic only) -->
+        <a :href="EMTIHANI_SITE" target="_blank" rel="noopener" class="group mt-4 flex flex-col gap-4 rounded-3xl border border-white/10 bg-white/[0.03] p-7 transition hover:border-caramel/50 sm:flex-row sm:items-center md:px-10">
+          <img src="/img/emtihani-mark.webp" alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-2xl">
+          <span class="flex-1">
+            <span class="flex flex-wrap items-center gap-2">
+              <span class="text-xl font-extrabold">{{ t('channel.emtihaniTitle') }}</span>
+              <span class="rounded-full bg-caramel/15 px-2.5 py-0.5 text-xs font-bold text-caramel">{{ t('channel.emtihaniBadge') }}</span>
+            </span>
+            <span class="mt-1.5 block max-w-2xl leading-relaxed text-cream/80">{{ t('channel.emtihaniDesc') }}</span>
+          </span>
+          <span class="shrink-0 font-bold text-caramel group-hover:underline">{{ t('channel.emtihaniCta') }} {{ loc === 'ar' ? '←' : '→' }}</span>
         </a>
       </section>
 

@@ -11,6 +11,7 @@ export const SOCIALS = [
 
 export const REPO = 'https://github.com/promptjicode/promptjicode'
 export const INTERVIEW_SITE = 'https://interview.promptjicode.com'
+export const EMTIHANI_SITE = 'https://emtihani.promptjicode.com'
 export const MENU_SITE = 'https://menu.promptjicode.com'
 
 export const HERO = {

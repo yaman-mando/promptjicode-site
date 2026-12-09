@@ -122,6 +122,45 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    id: 'emtihani',
+    name: { ar: 'امتحاني', en: 'Emtihani', tr: 'Emtihani' },
+    kind: {
+      ar: 'منصة مجانية للتدرّب على أسئلة المنهاج السوري · مشروعي الخاص',
+      en: 'Free practice platform for the Syrian school curriculum · my own product',
+      tr: 'Suriye okul müfredatı için ücretsiz pratik platformu · kendi ürünüm',
+    },
+    kpiValue: '$0',
+    kpiLabel: { ar: 'تكلفة التشغيل · على Cloudflare', en: 'running cost · on Cloudflare', tr: 'işletme maliyeti · Cloudflare üzerinde' },
+    tags: ['Nuxt 4', 'TypeScript', 'Tailwind CSS', 'Cloudflare Workers', 'Cloudflare D1', 'PWA', 'KaTeX', 'RTL'],
+    url: 'https://emtihani.promptjicode.com',
+    urlLabel: 'emtihani.promptjicode.com',
+    image: '/img/emtihani.webp',
+    imageAlt: 'Emtihani',
+    points: {
+      ar: [
+        'منصة عربية مجانية ومن دون تسجيل لطلاب المدارس في سوريا، بدأت بالصف التاسع والبكالوريا بفرعيها، وأطلقتها في ذكرى التحرير، 8 كانون الأول 2026. الأسئلة مربوطة بالكتب المدرسية، ومع كل إجابة شرح ورقم الصفحة في الكتاب.',
+        'اختيار أسئلة يتكيّف مع الطالب: يركّز على أخطائه السابقة وعلى صعوبة كل سؤال كما تقيسها إجابات الطلاب، ويبقى سجلّه على جهازه فقط.',
+        'تدريب بتصحيح فوري، وامتحانات بوقت يرسلها الخادم سؤالًا بعد سؤال مع حماية من الغش، وخطة مراجعة بأرقام الصفحات بعد كل تدريب يمكن نسخها أو طباعتها أو مشاركتها.',
+        'تحديات جماعية للصفوف والأصدقاء بترتيب مباشر ورسالة دعوة جاهزة للواتساب، وأدوات للتوجيه الجامعي واختيار التخصص.',
+        'لوحة تحكم لإدخال الأسئلة ومراجعتها: رفع الصور، ومعادلات KaTeX، وتصدير Excel للمراجعين. وكاش على مستوى Cloudflare يُبقي المنصة ضمن الخطة المجانية، وتعمل كتطبيق على الموبايل (PWA).',
+      ],
+      en: [
+        'A free Arabic platform with no sign-up for school students in Syria, starting with grade 9 and both baccalaureate tracks, launched on 8 December 2026. Questions are tied to the school textbooks, and every answer comes with an explanation and the book page.',
+        'Adaptive question selection that focuses on each student’s past mistakes and on every question’s difficulty as measured from students’ answers; a student’s history stays on their own device.',
+        'Practice with instant feedback, timed exams served one question at a time with anti-cheating checks, and a review plan with page numbers after every session, ready to copy, print or share.',
+        'Group challenges for classes and friends with a live ranking and a ready WhatsApp invite, plus university-guidance and choose-your-major tools.',
+        'An admin panel for writing and reviewing questions: image uploads, KaTeX formulas and Excel export for reviewers. Edge caching on Cloudflare keeps it on the free plan, and it installs on phones as a PWA.',
+      ],
+      tr: [
+        'Suriye’deki okul öğrencileri için kayıt gerektirmeyen, ücretsiz bir Arapça platform; 9. sınıf ve lise son sınıfın iki alanıyla başladı ve 8 Aralık 2026’da yayına girdi. Sorular okul ders kitaplarına bağlı; her cevapta açıklama ve kitaptaki sayfa var.',
+        'Öğrencinin geçmiş hatalarına ve öğrenci cevaplarından ölçülen soru zorluğuna odaklanan uyarlanabilir soru seçimi; öğrencinin geçmişi yalnızca kendi cihazında kalır.',
+        'Anında geri bildirimli pratik, sunucunun soruları tek tek gönderdiği kopyaya karşı korumalı süreli sınavlar ve her çalışmadan sonra kopyalanıp yazdırılabilen, sayfa numaralı tekrar planı.',
+        'Sınıflar ve arkadaşlar için canlı sıralamalı grup yarışmaları ve hazır WhatsApp daveti; ayrıca üniversite yönlendirme ve bölüm seçme araçları.',
+        'Soru yazma ve inceleme için yönetim paneli: görsel yükleme, KaTeX formülleri ve inceleyiciler için Excel dışa aktarma. Cloudflare’de uç önbellekleme sayesinde ücretsiz planda kalır ve telefona PWA olarak kurulur.',
+      ],
+    },
+  },
+  {
     id: 'promptjicode',
     name: { ar: 'PromptjiCode Interview', en: 'PromptjiCode Interview', tr: 'PromptjiCode Interview' },
     kind: {
