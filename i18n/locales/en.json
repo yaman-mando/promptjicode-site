@@ -27,7 +27,7 @@
     "toolsStat3": "languages",
     "toolsCta": "Start the test",
     "aboutTitle": "I’m Yaman",
-    "aboutText": "A frontend developer. Here I share what I learn about prompts and code, in a simple way for developers and non-developers alike, and we learn together.",
+    "aboutText": "A web developer. Here I share what I learn about prompts and code, in a simple way for developers and non-developers alike, and we learn together.",
     "aboutCta": "My personal page",
     "footer": "Write it right… get it right",
     "toolsStatTracks": "tracks",
@@ -42,8 +42,8 @@
     "gitTab": "Git rescues"
   },
   "portfolio": {
-    "title": "Yaman Mando · Senior Frontend Developer",
-    "metaDesc": "Yaman Mando, Senior Frontend Developer and creator of PromptjiCode.",
+    "title": "Yaman Mando · Senior Web Developer",
+    "metaDesc": "Yaman Mando, Senior Web Developer and creator of PromptjiCode.",
     "nav": {
       "work": "Work",
       "skills": "Skills",

@@ -124,7 +124,7 @@ useSeoMeta({
               <span class="ms-3 text-xs text-sand">yaman.ts</span>
             </div>
             <pre class="px-5 py-4 whitespace-pre"><span class="text-[#c792ea]">const</span> yaman = {
-  role: <span class="text-caramel">'Senior Frontend'</span>,
+  role: <span class="text-caramel">'Senior Web Developer'</span>,
   years: <span class="text-[#f78c6c]">9</span>,
   shipped: [
     <span class="text-caramel">'Ekhtibarat'</span>,

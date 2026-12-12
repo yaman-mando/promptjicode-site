@@ -6,11 +6,11 @@ type L<T = string> = Record<Locale, T>
 
 export const PERSON = {
   name: { ar: 'يمان مندو', en: 'Yaman Mando', tr: 'Yaman Mando' } as L,
-  roleStrong: { ar: 'مطوّر واجهات أمامية (Senior)', en: 'Senior Frontend Developer', tr: 'Kıdemli Frontend Geliştirici' } as L,
+  roleStrong: { ar: 'مطوّر ويب (Senior)', en: 'Senior Web Developer', tr: 'Kıdemli Web Geliştirici' } as L,
   role: {
-    ar: 'أبني منصات ويب وتطبيقات جوّال سريعة، تدعم العربية والإنجليزية بالكامل، وتخدم آلاف المستخدمين.',
-    en: 'I build fast web platforms and mobile apps with full Arabic and English support, used by thousands of people.',
-    tr: 'Arapça ve İngilizceyi tam destekleyen, binlerce kişinin kullandığı hızlı web platformları ve mobil uygulamalar geliştiriyorum.',
+    ar: 'أبني منصات ويب وتطبيقات جوّال سريعة، من الواجهة إلى الخادم وقاعدة البيانات، تدعم العربية والإنجليزية بالكامل وتخدم آلاف المستخدمين.',
+    en: 'I build fast web platforms and mobile apps, from the interface to the server and database, with full Arabic and English support, used by thousands of people.',
+    tr: 'Arayüzden sunucuya ve veritabanına kadar; Arapça ve İngilizceyi tam destekleyen, binlerce kişinin kullandığı hızlı web platformları ve mobil uygulamalar geliştiriyorum.',
   } as L,
   email: 'yaman@promptjicode.com',
   phone: '+90 553 003 71 45',
@@ -208,7 +208,7 @@ export const SKILLS: { title: L, text: L }[] = [
   { title: { ar: 'إدارة الحالة والبنية', en: 'State & architecture', tr: 'State ve mimari' }, text: { ar: 'Pinia, Vuex, Composables, SSR/SSG, Lazy loading, Nuxt Image (IPX)', en: 'Pinia, Vuex, Composables, SSR/SSG, Lazy loading, Nuxt Image (IPX)', tr: 'Pinia, Vuex, Composables, SSR/SSG, Lazy loading, Nuxt Image (IPX)' } },
   { title: { ar: 'تعدد اللغات وRTL', en: 'i18n & RTL', tr: 'i18n ve RTL' }, text: { ar: 'واجهات عربية وإنجليزية، ‎@nuxtjs/i18n، تخطيطات RTL/LTR، منتجات موجّهة لأسواق الخليج والشرق الأوسط', en: 'Arabic/English interfaces, @nuxtjs/i18n, RTL/LTR layouts, products for Gulf and MENA markets', tr: 'Arapça/İngilizce arayüzler, @nuxtjs/i18n, RTL/LTR düzenler, Körfez ve MENA pazarı ürünleri' } },
   { title: { ar: 'تطبيقات الجوّال', en: 'Mobile', tr: 'Mobil' }, text: { ar: 'Ionic، إصدارات Android وiOS، النشر على App Store وGoogle Play', en: 'Ionic, Android and iOS builds, App Store and Google Play releases', tr: 'Ionic, Android ve iOS derlemeleri, App Store ve Google Play yayınları' } },
-  { title: { ar: 'الواجهات البرمجية والسحابة', en: 'APIs & cloud', tr: 'API ve bulut' }, text: { ar: 'REST APIs, Authentication, Firebase, Azure, Cloudflare Workers & D1', en: 'REST APIs, Authentication, Firebase, Azure, Cloudflare Workers & D1', tr: 'REST APIs, Authentication, Firebase, Azure, Cloudflare Workers & D1' } },
+  { title: { ar: 'الخادم والسحابة (Backend)', en: 'Backend & cloud', tr: 'Backend ve bulut' }, text: { ar: 'Node.js, Nuxt server (Nitro), REST APIs, SQL (SQLite/D1), Authentication, Cloudflare Workers, Firebase, Azure', en: 'Node.js, Nuxt server (Nitro), REST APIs, SQL (SQLite/D1), Authentication, Cloudflare Workers, Firebase, Azure', tr: 'Node.js, Nuxt server (Nitro), REST APIs, SQL (SQLite/D1), Authentication, Cloudflare Workers, Firebase, Azure' } },
   { title: { ar: 'النشر والتسليم', en: 'Delivery', tr: 'Teslimat' }, text: { ar: 'Git, GitHub, GitHub Actions, CI/CD', en: 'Git, GitHub, GitHub Actions, CI/CD', tr: 'Git, GitHub, GitHub Actions, CI/CD' } },
   { title: { ar: 'مهارات أخرى', en: 'Also', tr: 'Diğer' }, text: { ar: 'Angular لمدة سنتين، WordPress وPHP، تحسين الظهور في محركات البحث، Bootstrap', en: 'Angular (2 years), WordPress & PHP, SEO, Bootstrap', tr: 'Angular (2 yıl), WordPress ve PHP, SEO, Bootstrap' } },
   { title: { ar: 'أدوات الذكاء الاصطناعي', en: 'AI tools', tr: 'Yapay zekâ araçları' }, text: { ar: 'أستخدم Claude وChatGPT وGitHub Copilot وGemini في البحث وتتبّع الأخطاء وكتابة الاختبارات، مع مراجعة دقيقة لكل النتائج', en: 'Claude, ChatGPT, GitHub Copilot and Gemini for research, debugging and tests, always with careful review', tr: 'Araştırma, hata ayıklama ve test için Claude, ChatGPT, GitHub Copilot ve Gemini; her zaman dikkatli kontrolle' } },
@@ -269,16 +269,16 @@ export interface Service {
 export const SERVICES: Service[] = [
   {
     id: 'build',
-    title: { ar: 'تطوير واجهات المواقع والتطبيقات', en: 'Frontend development', tr: 'Frontend geliştirme' },
+    title: { ar: 'تطوير مواقع وتطبيقات الويب', en: 'Web development', tr: 'Web geliştirme' },
     text: {
-      ar: 'أبني واجهات سريعة ومتجاوبة لمنصات ولوحات تحكم وتطبيقات، بكود منظّم يسهل على الفريق تطويره لاحقًا.',
-      en: 'I build fast, responsive interfaces for platforms, dashboards and apps, with clean code the team can keep growing.',
-      tr: 'Platformlar, yönetim panelleri ve uygulamalar için hızlı, duyarlı arayüzler; ekibin büyütmeye devam edebileceği temiz kodla.',
+      ar: 'أبني الواجهة وحدها لفريقك، أو المشروع كاملًا من الواجهة إلى الخادم وقاعدة البيانات والنشر، بكود منظّم يسهل تطويره لاحقًا.',
+      en: 'I build the interface for your team, or the whole project from the interface to the server, database and launch, with clean code that is easy to grow.',
+      tr: 'Ekibiniz için yalnızca arayüzü ya da arayüzden sunucuya, veritabanına ve yayına kadar projenin tamamını, büyütmesi kolay temiz kodla geliştiririm.',
     },
     points: {
-      ar: ['منصات تعليمية ومتاجر ومواقع شركات', 'لوحات تحكم وتطبيقات SaaS', 'دعم كامل للعربية وRTL وتعدد اللغات'],
-      en: ['Learning platforms, stores and company sites', 'Dashboards and SaaS front-ends', 'Full Arabic, RTL and multi-language support'],
-      tr: ['Eğitim platformları, mağazalar ve kurumsal siteler', 'Yönetim panelleri ve SaaS arayüzleri', 'Tam Arapça, RTL ve çok dilli destek'],
+      ar: ['منصات تعليمية ومتاجر ومواقع شركات', 'لوحات تحكم وتطبيقات SaaS مع الخادم وقاعدة البيانات', 'دعم كامل للعربية وRTL وتعدد اللغات'],
+      en: ['Learning platforms, stores and company sites', 'Dashboards and SaaS apps, server and database included', 'Full Arabic, RTL and multi-language support'],
+      tr: ['Eğitim platformları, mağazalar ve kurumsal siteler', 'Sunucu ve veritabanıyla yönetim panelleri ve SaaS uygulamaları', 'Tam Arapça, RTL ve çok dilli destek'],
     },
   },
   {
